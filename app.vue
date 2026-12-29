@@ -1,5 +1,3 @@
 <template>
-  <div class="">
-    <NuxtPage />
-  </div>
+  <NuxtPage />
 </template>

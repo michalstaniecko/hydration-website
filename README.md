@@ -1,6 +1,10 @@
-# Nuxt Minimal Starter
+# Water Tracker Hydration website
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+The website of the Water Tracker Hydration app: https://hydration.ihumbak.website
+
+- `pages/index.vue`: home page. `components/PaceDemo.vue` repeats the pace rule of the app (`utils/pace.ts`).
+- `legal/privacy-policy.md` and `legal/terms.md`: legal texts. Update the effective date with every change.
+- `/privacy-policy` is linked from the app stores and `/app-ads.txt` is read by AdMob. Both addresses must keep working.
 
 ## Setup
 
