@@ -10,7 +10,7 @@ This policy explains what happens to your data when you use the Water Tracker Hy
 
 - You don't need an account. Your water history, goals and settings are stored on your device. We have no servers that receive or store them.
 - The App shows ads (Google AdMob) and uses Google Firebase for usage statistics and crash reports. These Google services process device identifiers and technical data.
-- In the EEA, the UK and Switzerland, the App asks for your choice before it loads ads. You can change that choice in the App at any time.
+- In the EEA, the UK and Switzerland, the App asks for your choice before it loads ads. It collects usage statistics and crash reports there only if you agree. You can change that choice in the App at any time.
 
 ## 1. Who is responsible
 
@@ -71,13 +71,20 @@ When the App crashes or an error occurs, Crashlytics sends a report with the err
 
 ### When Analytics and Crashlytics are active
 
-Analytics and Crashlytics can start when you open the App, before the consent step is finished. When that step is finished, the App turns both of them on or off together with ads, depending on its result. If the step can't be completed, for example because you are offline, the App doesn't load ads, and Analytics and Crashlytics keep their previous state.
+Analytics and Crashlytics are off when you open the App for the first time. What happens next depends on where you are:
+
+- **Where the GDPR or similar rules apply (EEA, UK and Switzerland):** they turn on only if you agree in the consent form to both "Store and/or access information on a device" and "Develop and improve services". If you refuse either of them, Analytics and Crashlytics stay off. You can still use the whole App.
+- **Elsewhere:** they turn on when the App has checked that no consent form is needed.
+
+The App remembers your choice for the next time you open it. If you have to be asked again, both services stay off until you answer. If the check can't be completed, for example because you are offline, a previous refusal still applies, and without any earlier choice both services stay off.
+
+App versions up to 1.8.0 work differently: Analytics and Crashlytics can start before the consent step is finished, and they can also run if you refuse. Update the App to have your choice applied as described above.
 
 Google's privacy information: [policies.google.com/privacy](https://policies.google.com/privacy) and [firebase.google.com/support/privacy](https://firebase.google.com/support/privacy).
 
 ## 6. How to change or withdraw your choice
 
-- **Ads and consent:** in the App, open Setup → Privacy Settings. This option is shown where the consent form applies.
+- **Ads, usage statistics and crash reports:** in the App, open Setup → Privacy Settings. This option is shown where the consent form applies. On iPhone, a change for crash reports takes full effect the next time you open the App.
 - **Tracking on iPhone:** Settings → Privacy & Security → Tracking.
 - **Advertising ID on Android:** reset or delete it in your device settings.
 - **Everything at once:** uninstall the App. It then stops sending data.
@@ -85,7 +92,8 @@ Google's privacy information: [policies.google.com/privacy](https://policies.goo
 ## 7. Legal bases (GDPR)
 
 - **Personalised ads and the related use of device identifiers and storage:** your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time. This doesn't affect processing before the withdrawal.
-- **Non-personalised ads, usage statistics and crash reports:** our legitimate interest in funding the free App, understanding how it is used and fixing errors (Art. 6(1)(f) GDPR), together with your choices in the consent form where the law requires consent.
+- **Usage statistics and crash reports (Firebase Analytics and Crashlytics), including the related storage and access on your device:** your consent (Art. 6(1)(a) GDPR), given in the consent form. You can withdraw it at any time. This doesn't affect processing before the withdrawal.
+- **Non-personalised ads:** our legitimate interest in funding the free App (Art. 6(1)(f) GDPR), together with your choices in the consent form where the law requires consent.
 - **Answering your emails:** our legitimate interest in handling your request (Art. 6(1)(f) GDPR).
 
 You are not required to give us any data. We don't make decisions about you based solely on automated processing.
