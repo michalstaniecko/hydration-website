@@ -81,9 +81,9 @@ const add = (amount: number) => {
     >
 
     <div class="mt-3 grid grid-cols-3 gap-2">
-      <button type="button" class="min-h-12 rounded-xl bg-water-600 px-2 font-bold text-white hover:bg-water-700 disabled:opacity-50" :disabled="isGoalMet" data-add="250" @click="add(250)">+250 ml</button>
-      <button type="button" class="min-h-12 rounded-xl bg-water-600 px-2 font-bold text-white hover:bg-water-700 disabled:opacity-50" :disabled="isGoalMet" data-add="500" @click="add(500)">+500 ml</button>
-      <button type="button" class="min-h-12 rounded-xl border-2 border-water-600 px-2 font-bold text-water-700 hover:bg-water-50" data-add="reset" @click="intake = 0">Start over</button>
+      <button type="button" class="min-h-12 whitespace-nowrap rounded-xl bg-water-600 px-1 text-base font-bold sm:text-lg text-white hover:bg-water-700 disabled:opacity-50" :disabled="isGoalMet" data-add="250" @click="add(250)">+250 ml</button>
+      <button type="button" class="min-h-12 whitespace-nowrap rounded-xl bg-water-600 px-1 text-base font-bold sm:text-lg text-white hover:bg-water-700 disabled:opacity-50" :disabled="isGoalMet" data-add="500" @click="add(500)">+500 ml</button>
+      <button type="button" class="min-h-12 whitespace-nowrap rounded-xl border-2 border-water-600 px-1 text-base font-bold sm:text-lg text-water-700 hover:bg-water-50" data-add="reset" @click="intake = 0">Start over</button>
     </div>
   </div>
 </template>
