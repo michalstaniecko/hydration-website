@@ -239,7 +239,8 @@ h3 {
       --phone: min(26vw, 350px, calc(var(--stage) * 0.86 * 0.475));
       --copy-travel: 24svh;
       --length: calc(100% / var(--scenes));
-      height: calc(100svh + var(--scenes) * 80svh);
+      /* The pace: scroll distance per scene. A longer distance plays the scenes slower. */
+      height: calc(100svh + var(--scenes) * 240svh);
       view-timeline: --tour block;
       view-timeline-inset: var(--header) 0px;
     }
