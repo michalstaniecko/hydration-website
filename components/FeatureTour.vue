@@ -306,8 +306,6 @@ h3 {
       box-shadow: none;
     }
     .scene:not(:first-child) .glass img {
-      /* Keeps the edge visible when a white screen covers a white one. */
-      box-shadow: 0 -8px 24px rgb(6 25 64 / 0.22);
       animation-name: screen-enter;
       animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
       animation-range: contain calc(var(--scene) * var(--length) - 5%) contain calc(var(--scene) * var(--length) + 4%);
@@ -400,9 +398,12 @@ h3 {
   0% { opacity: 0; translate: 0 var(--copy-travel); }
   20%, 100% { opacity: 1; translate: 0 0; }
 }
+/* The shadow keeps the edge visible when a white screen covers a white one. It
+   starts at zero, so that a waiting screen casts none into the phone. */
 @keyframes screen-enter {
-  from { translate: 0 101%; }
-  to { translate: 0 0; }
+  from { translate: 0 101%; box-shadow: 0 -8px 24px rgb(6 25 64 / 0); }
+  20% { box-shadow: 0 -8px 24px rgb(6 25 64 / 0.22); }
+  to { translate: 0 0; box-shadow: 0 -8px 24px rgb(6 25 64 / 0.22); }
 }
 @keyframes sway {
   0% { transform: perspective(1400px) rotateY(-14deg) rotateZ(3deg); }
