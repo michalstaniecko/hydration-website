@@ -4,6 +4,7 @@ The website of the Water Tracker Hydration app: https://hydration.ihumbak.websit
 
 - `pages/index.vue`: home page. `components/PaceDemo.vue` repeats the pace rule of the app (`utils/pace.ts`).
 - `components/FeatureTour.vue`: the pinned feature tour. CSS scroll-driven animations only; browsers without them, and people who prefer reduced motion, get plain sections.
+- `public/app-screens/`: full square-cornered screens (720 x 1561) without the phone. The components draw the frame, the rounded corners and the camera cut-out.
 - `legal/privacy-policy.md` and `legal/terms.md`: legal texts. Update the effective date with every change.
 - `/privacy-policy` is linked from the app stores and `/app-ads.txt` is read by AdMob. Both addresses must keep working.
 
