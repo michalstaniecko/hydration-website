@@ -4,7 +4,7 @@ const scenes = [
     name: 'goal',
     title: 'Log a drink in one tap',
     text: 'Quick buttons for your glass, bottle or can. Reach your goal and the ring turns green.',
-    src: '/screens/goal.webp',
+    src: '/app-screens/goal.webp',
     alt: 'Today screen with a full green ring: 2100 of 2000 ml, today\'s goal reached',
     chips: [
       { label: 'Glass', value: '+250 ml' },
@@ -16,7 +16,7 @@ const scenes = [
     name: 'widget',
     title: 'Add a glass from your home screen',
     text: 'The widget shows today\'s progress and adds a glass without opening the app.',
-    src: '/screens/widget.webp',
+    src: '/app-screens/widget.webp',
     alt: 'Home screen with two widgets showing 1500 ml of 2000 ml',
     chips: [
       { label: 'Today', value: '1500 ml' },
@@ -28,7 +28,7 @@ const scenes = [
     name: 'statistics',
     title: 'See your week or month',
     text: 'A chart with your average, the share of days you met your goal and your current streak.',
-    src: '/screens/statistics.webp',
+    src: '/app-screens/statistics.webp',
     alt: 'Statistics screen with a weekly water intake chart',
     chips: [
       { label: 'Average', value: '2114 ml' },
@@ -40,7 +40,7 @@ const scenes = [
     name: 'reminders',
     title: 'Reminders that know when to stop',
     text: 'Every 1, 2 or 3 hours, only in your activity hours. After three without a drink, the app goes quiet.',
-    src: '/screens/reminders.webp',
+    src: '/app-screens/reminders.webp',
     alt: 'Settings screen with activity hours and reminders',
     chips: [
       { label: 'Day starts', value: '8:00' },
@@ -52,7 +52,7 @@ const scenes = [
     name: 'dark',
     title: 'Easy on your eyes at night',
     text: 'Pick the light or dark theme, or let the app follow your phone.',
-    src: '/screens/dark.webp',
+    src: '/app-screens/dark.webp',
     alt: 'Today screen in the dark theme: 1250 of 2000 ml drunk',
     chips: [
       { label: 'Already drunk', value: '1250 ml' },
@@ -76,7 +76,8 @@ const scenes = [
           <div class="device">
             <div class="frame">
               <div class="glass">
-                <img :src="scene.src" :alt="scene.alt" width="720" height="1542" decoding="async">
+                <img :src="scene.src" :alt="scene.alt" width="720" height="1561" decoding="async">
+                <div class="island" />
               </div>
             </div>
             <div v-for="(chip, chipIndex) in scene.chips" :key="chip.label" class="chip" :class="`chip-${chipIndex + 1}`" aria-hidden="true">
@@ -152,16 +153,26 @@ h3 {
     inset 0 0 0 1px rgb(255 255 255 / 0.2),
     0 28px 56px -16px rgb(6 25 64 / 0.45);
 }
-/* The screenshots end in the middle of the home indicator: cut it off. */
 .glass {
+  position: relative;
   overflow: clip;
-  aspect-ratio: 720 / 1534;
-  border-radius: 13.5% / 6.3%;
+  border-radius: 13.5% / 6.2%;
 }
 .glass img {
   display: block;
   width: 100%;
   height: auto;
+}
+/* The camera cut-out belongs to the phone, so it stays still while the screens change. */
+.island {
+  position: absolute;
+  top: 1.3%;
+  left: 50%;
+  width: 31.5%;
+  height: 4.2%;
+  border-radius: 999px;
+  background: #000;
+  translate: -50% 0;
 }
 .chip {
   position: absolute;
@@ -387,9 +398,12 @@ h3 {
   0% { opacity: 0; translate: 0 var(--copy-travel); }
   20%, 100% { opacity: 1; translate: 0 0; }
 }
+/* The shadow keeps the edge visible when a white screen covers a white one. It
+   starts at zero, so that a waiting screen casts none into the phone. */
 @keyframes screen-enter {
-  from { translate: 0 101%; }
-  to { translate: 0 0; }
+  from { translate: 0 101%; box-shadow: 0 -8px 24px rgb(6 25 64 / 0); }
+  20% { box-shadow: 0 -8px 24px rgb(6 25 64 / 0.22); }
+  to { translate: 0 0; box-shadow: 0 -8px 24px rgb(6 25 64 / 0.22); }
 }
 @keyframes sway {
   0% { transform: perspective(1400px) rotateY(-14deg) rotateZ(3deg); }

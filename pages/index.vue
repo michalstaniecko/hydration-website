@@ -41,9 +41,9 @@ const waterWords = ['Water', 'Woda', 'Agua', 'Eau', 'Wasser', 'æ°´', 'Acqua', 'Ã
                 <circle cx="100" cy="100" r="88" stroke="#70dfe0" stroke-dasharray="400 553" transform="rotate(-160 100 100)" />
               </g>
             </svg>
-            <div class="side start"><PhoneFrame src="/screens/statistics.webp" alt="Statistics screen with a weekly water intake chart" eager /></div>
-            <div class="side end"><PhoneFrame src="/screens/widget.webp" alt="Home screen with the water widgets" eager /></div>
-            <div class="front"><PhoneFrame src="/screens/today.webp" alt="Today screen: 500 of 2000 ml drunk, 360 ml to catch up" eager /></div>
+            <div class="side start"><PhoneFrame src="/app-screens/statistics.webp" alt="Statistics screen with a weekly water intake chart" eager /></div>
+            <div class="side end"><PhoneFrame src="/app-screens/widget.webp" alt="Home screen with the water widgets" eager /></div>
+            <div class="front"><PhoneFrame src="/app-screens/today.webp" alt="Today screen: 500 of 2000 ml drunk, 360 ml to catch up" eager /></div>
           </div>
         </div>
       </section>
@@ -116,7 +116,7 @@ const waterWords = ['Water', 'Woda', 'Agua', 'Eau', 'Wasser', 'æ°´', 'Acqua', 'Ã
             </div>
           </div>
           <div class="download-phone">
-            <PhoneFrame src="/screens/goal.webp" alt="Today screen with a full green ring: today's goal reached" />
+            <PhoneFrame src="/app-screens/goal.webp" alt="Today screen with a full green ring: today's goal reached" />
           </div>
         </div>
       </section>
